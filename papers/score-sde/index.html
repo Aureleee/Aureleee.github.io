@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Score-Based Diffusion from a Gaussian Closed Form · Aurèle Habbard</title>
+<meta name="description" content="A self-contained derivation of the score-based SDE framework from the Gaussian closed form, with an application to synchronized diffusion. Aurèle Habbard, École Polytechnique, 2026.">
+<meta name="author" content="Aurèle Habbard">
+<meta property="og:title" content="Score-Based Diffusion from a Gaussian Closed Form">
+<meta property="og:description" content="A self-contained derivation of the SDE framework, with an application to synchronized diffusion.">
+<meta property="og:image" content="https://aureleee.github.io/og.png">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$',right:'$',display:false}]})"></script>
+<style>
+  :root{--bg:#0b0b0c;--fg:#f2f2ee;--mute:#8d8d88;--line:#26262a;--acid:#c8ff00}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--fg)}
+  body{font:17px/1.65 "Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+  .mono{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace}
+  a{color:inherit}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px 32px;border-bottom:1px solid var(--line)}
+  header a{text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  header .logo{font-weight:800;letter-spacing:0;font-size:18px}
+  header .logo span{color:var(--acid)}
+  main{max-width:820px;margin:0 auto;padding:72px 28px 96px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acid)}
+  h1{font-size:clamp(34px,5.4vw,56px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 14px;font-weight:800}
+  .sub{font-size:20px;color:var(--mute);margin:0 0 28px}
+  .meta{font-size:13px;color:var(--mute);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;display:flex;flex-wrap:wrap;gap:8px 28px}
+  .meta b{color:var(--fg);font-weight:500}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 56px}
+  .btn{display:inline-block;padding:13px 22px;border:1px solid var(--fg);text-decoration:none;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .btn.primary{background:var(--acid);border-color:var(--acid);color:#0b0b0c;font-weight:700}
+  .btn:hover{background:var(--fg);color:var(--bg)}
+  .btn.primary:hover{background:var(--fg);border-color:var(--fg)}
+  h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:56px 0 16px;font-weight:500}
+  h2::before{content:"— ";color:var(--acid)}
+  p{margin:0 0 16px}
+  ol.toc{margin:0;padding:0;list-style:none;counter-reset:s}
+  ol.toc li{counter-increment:s;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:48px 1fr;gap:6px}
+  ol.toc li::before{content:counter(s,decimal-leading-zero);color:var(--acid);font-family:ui-monospace,Menlo,monospace;font-size:13px;padding-top:3px}
+  ol.toc small{display:block;color:var(--mute);font-size:14px}
+  ul.points{padding-left:20px}
+  ul.points li{margin-bottom:8px}
+  .viewer{margin-top:16px;border:1px solid var(--line);height:88vh;background:#1a1a1d}
+  .viewer object,.viewer iframe{width:100%;height:100%;border:0}
+  pre{background:#141417;border:1px solid var(--line);padding:18px;overflow:auto;font-size:13px;line-height:1.5}
+  footer{border-top:1px solid var(--line);padding:26px 32px;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/">AH<span>.</span></a>
+  <nav class="mono"><a href="/">← Back to site</a></nav>
+</header>
+<main>
+  <div class="kicker mono">Technical note · December 2026</div>
+  <h1>Score-Based Diffusion from a Gaussian Closed Form</h1>
+  <p class="sub">A self-contained derivation of the SDE framework, with an application to synchronized diffusion.</p>
+  <div class="meta mono">
+    <span><b>Aurèle Habbard</b></span>
+    <span>École Polytechnique (IP Paris)</span>
+    <span><a href="mailto:aurele.habbard@polytechnique.edu">aurele.habbard@polytechnique.edu</a></span>
+  </div>
+  <div class="actions">
+    <a class="btn primary mono" href="score-sde-habbard.pdf" target="_blank" rel="noopener">Read the PDF</a>
+    <a class="btn mono" href="score-sde-habbard.pdf" download>Download</a>
+    <a class="btn mono" href="https://github.com/Aureleee/synctweedies-flow" target="_blank" rel="noopener">Related code</a>
+  </div>
+
+  <h2 class="mono">Abstract</h2>
+  <p>A trained diffusion model can be sampled with a thousand noisy steps or with fifty deterministic ones, and both runs produce the same distribution. Song et al. (2021) explain why: the noising process is a stochastic differential equation, the network learns the score of its marginals, and two different equations, one stochastic and one deterministic, share every marginal of that process. This note rebuilds the argument from a single starting point, the Gaussian closed form $x_t = a_t x_0 + b_t\varepsilon$. From it we derive which forward SDEs are allowed, why a regression on a known target learns the score of an unknown density, and how the reverse-time SDE and the probability flow ODE follow from the Fokker–Planck equation. The proofs only use moment equations, conditional expectations and integration by parts; we add a short proof that the Langevin corrector decreases the KL divergence to its target. We then apply the framework to synchronized diffusion, where overlapping views of one canvas are denoised together, and show that it dictates three design choices: synchronize the Tweedie estimate $\hat x_0$, recompute the noise from the synchronized estimate, and take deterministic steps.</p>
+
+  <h2 class="mono">Contents</h2>
+  <ol class="toc">
+    <li><div>The forward process<small>Closed form $\iff$ linear SDE $\mathrm{d}x = F(t)\,x\,\mathrm{d}t + g(t)\,\mathrm{d}w$; VE, VP and flow-matching paths as one process up to rescaling.</small></div></li>
+    <li><div>Learning the score<small>Regression learns a conditional expectation; Fisher's identity; Tweedie's formula; four targets ($\varepsilon$, $x_0$, score, velocity), one loss.</small></div></li>
+    <li><div>Sampling<small>Fokker–Planck, probability flow ODE, reverse-time SDE, discretization (DDIM, Euler–Maruyama), predictor–corrector with a KL-decrease proof for Langevin, exact likelihood, conditional generation.</small></div></li>
+    <li><div>Application: synchronized diffusion<small>Joint denoising of overlapping views of a canvas (panoramas, mesh textures), from SD 2 to FLUX.2 Klein by changing $a(\sigma)$.</small></div></li>
+  </ol>
+
+  <h2 class="mono">Takeaways for synchronization</h2>
+  <ul class="points">
+    <li><b>Synchronize $\hat x_0$, not $x_t$.</b> The Tweedie estimate lives at the scale of clean images for every noise level; averaging noisy latents shrinks the noise variance to $\sigma^2/n$ and feeds the network an input at the wrong level.</li>
+    <li><b>Recompute the noise</b> from the synchronized estimate, so the update depends on the views only through the common $\hat X_0$.</li>
+    <li><b>Take deterministic steps.</b> The reverse SDE and the probability flow ODE share their marginals, but only the ODE keeps several trajectories consistent.</li>
+  </ul>
+
+  <h2 class="mono">Read online</h2>
+  <div class="viewer">
+    <object data="score-sde-habbard.pdf#view=FitH" type="application/pdf">
+      <p style="padding:24px">Your browser cannot display the PDF inline. <a href="score-sde-habbard.pdf">Open it here</a>.</p>
+    </object>
+  </div>
+
+  <h2 class="mono">Cite</h2>
+<pre class="mono">@misc{habbard2026scoresde,
+  title  = {Score-Based Diffusion from a Gaussian Closed Form:
+            A Self-Contained Derivation of the SDE Framework,
+            with an Application to Synchronized Diffusion},
+  author = {Habbard, Aur{\`e}le},
+  year   = {2026},
+  note   = {Technical note, {\'E}cole Polytechnique},
+  url    = {https://aureleee.github.io/papers/score-sde/}
+}</pre>
+</main>
+<footer class="mono">
+  <span>© 2026 Aurèle Habbard</span>
+  <span><a href="https://github.com/Aureleee">GitHub</a> · <a href="https://aureleee.github.io">aureleee.github.io</a></span>
+</footer>
+</body>
+</html>
