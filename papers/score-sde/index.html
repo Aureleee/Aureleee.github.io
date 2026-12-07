@@ -71,6 +71,12 @@
     <a class="btn mono" href="https://github.com/Aureleee/synctweedies-flow" target="_blank" rel="noopener">Related code</a>
   </div>
 
+  <div class="viewer">
+    <object data="score-sde-habbard.pdf#view=FitH" type="application/pdf">
+      <p style="padding:24px">Your browser cannot display the PDF inline. <a href="score-sde-habbard.pdf">Open it here</a>.</p>
+    </object>
+  </div>
+
   <h2 class="mono">Abstract</h2>
   <p>A trained diffusion model can be sampled with a thousand noisy steps or with fifty deterministic ones, and both runs produce the same distribution. Song et al. (2021) explain why: the noising process is a stochastic differential equation, the network learns the score of its marginals, and two different equations, one stochastic and one deterministic, share every marginal of that process. This note rebuilds the argument from a single starting point, the Gaussian closed form $x_t = a_t x_0 + b_t\varepsilon$. From it we derive which forward SDEs are allowed, why a regression on a known target learns the score of an unknown density, and how the reverse-time SDE and the probability flow ODE follow from the Fokker–Planck equation. The proofs only use moment equations, conditional expectations and integration by parts; we add a short proof that the Langevin corrector decreases the KL divergence to its target. We then apply the framework to synchronized diffusion, where overlapping views of one canvas are denoised together, and show that it dictates three design choices: synchronize the Tweedie estimate $\hat x_0$, recompute the noise from the synchronized estimate, and take deterministic steps.</p>
 
@@ -88,13 +94,6 @@
     <li><b>Recompute the noise</b> from the synchronized estimate, so the update depends on the views only through the common $\hat X_0$.</li>
     <li><b>Take deterministic steps.</b> The reverse SDE and the probability flow ODE share their marginals, but only the ODE keeps several trajectories consistent.</li>
   </ul>
-
-  <h2 class="mono">Read online</h2>
-  <div class="viewer">
-    <object data="score-sde-habbard.pdf#view=FitH" type="application/pdf">
-      <p style="padding:24px">Your browser cannot display the PDF inline. <a href="score-sde-habbard.pdf">Open it here</a>.</p>
-    </object>
-  </div>
 
   <h2 class="mono">Cite</h2>
 <pre class="mono">@misc{habbard2026scoresde,
