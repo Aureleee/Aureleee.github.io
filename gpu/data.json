@@ -1,0 +1,534 @@
+{
+ "updated": "2026-12-10T10:26Z",
+ "series_meta": {
+  "ldlc": {
+   "label": "LDLC (plus bas affiché)",
+   "color": "#338ced"
+  },
+  "amazon": {
+   "label": "Amazon.fr (plus bas)",
+   "color": "#e76624"
+  },
+  "best_new_fr": {
+   "label": "Meilleur prix neuf FR (tous sites)",
+   "color": "#00a888"
+  },
+  "used_lbc": {
+   "label": "Occasion (médiane Leboncoin/Vinted)",
+   "color": "#d28e05"
+  },
+  "median_fr": {
+   "label": "Médiane neuf FR (14 marchands)",
+   "color": "#e24d8b"
+  },
+  "de_low": {
+   "label": "Plus bas neuf Allemagne (Geizhals)",
+   "color": "#0aac23"
+  }
+ },
+ "sources": {
+  "ldlc": "Relevés LDLC datés (Materiel-Gamer / Pause Hardware / kami-labs pour la 5080), puis scraping quotidien ldlc.com",
+  "amazon": "Prime Day juin 2026 (Gameblog), relevé Tom's Hardware FR 28/10/2026, puis LaBonneConfig quotidien",
+  "best_new_fr": "comparateur-gamer.fr (plus bas relevé), puis LaBonneConfig + LDLC quotidien",
+  "used_lbc": "FlipDeal (Leboncoin + Vinted), puis racingtech.fr quotidien",
+  "median_fr": "comparateur-gamer.fr, médiane des déclinaisons. Points sept./nov. recalculés depuis leurs variations 3 mois / 30 j",
+  "de_low": "3DCenter, moins cher dispo en Allemagne selon Geizhals"
+ },
+ "events": [
+  {
+   "date": "2026-01-15",
+   "label": "1re vague de hausses (mémoire)"
+  },
+  {
+   "date": "2026-06-21",
+   "label": "Nvidia coupe ~20 % des livraisons"
+  },
+  {
+   "date": "2026-11-05",
+   "label": "Hausses partenaires : 5080 +380/450 $, 5070 Ti +150 $"
+  },
+  {
+   "date": "2027-01-06",
+   "label": "CES 2027 : 5080 24 Go (« 5080 Ti » ?) attendue"
+  }
+ ],
+ "models": {
+  "5070": {
+   "name": "RTX 5070",
+   "vram": "12 Go GDDR7",
+   "msrp_fr": 649,
+   "series": {
+    "de_low": [
+     [
+      "2026-10-04",
+      800
+     ]
+    ],
+    "best_new_fr": [
+     [
+      "2026-06-17",
+      650
+     ],
+     [
+      "2026-12-10",
+      938.0
+     ]
+    ],
+    "amazon": [
+     [
+      "2026-06-25",
+      605.99
+     ],
+     [
+      "2026-12-10",
+      1046.68
+     ]
+    ],
+    "median_fr": [
+     [
+      "2026-09-10",
+      883
+     ],
+     [
+      "2026-11-09",
+      975
+     ],
+     [
+      "2026-12-09",
+      1100
+     ]
+    ],
+    "ldlc": [
+     [
+      "2026-12-10",
+      1119.95
+     ]
+    ],
+    "used_lbc": [
+     [
+      "2026-12-04",
+      800
+     ],
+     [
+      "2026-12-10",
+      800.0
+     ]
+    ]
+   },
+   "offers_date": "2026-12-10",
+   "offers": [
+    {
+     "site": "Alternate",
+     "model": "ASUS DUAL GeForce RTX 5070 OC",
+     "price": 938.0,
+     "ship": 0.0
+    },
+    {
+     "site": "Joybuy",
+     "model": "Zotac Geforce RTX 5070 SOLID OC",
+     "price": 949.99,
+     "ship": 0.0
+    },
+    {
+     "site": "GrosBill",
+     "model": "ASUS PRIME GeForce RTX 5070 OC",
+     "price": 999.99,
+     "ship": 0.0
+    },
+    {
+     "site": "Fnac",
+     "model": "MSI GeForce RTX 5070 12G VENTUS 2X OC",
+     "price": 999.99,
+     "ship": 0.0
+    },
+    {
+     "site": "Cdiscount",
+     "model": "PNY GeForce RTX 5070 NVIDIA 12 Go GDDR7",
+     "price": 1018.49,
+     "ship": 0.0
+    },
+    {
+     "site": "Amazon",
+     "model": "PNY GeForce RTX 5070 12 Go OC",
+     "price": 1046.68,
+     "ship": 0.0
+    },
+    {
+     "site": "LDLC",
+     "model": "Gigabyte GeForce RTX 5070 WINDFORCE OC SFF 12G",
+     "price": 1119.95
+    }
+   ],
+   "used": [
+    {
+     "site": "Leboncoin (cote racingtech)",
+     "price": 800,
+     "note": "médiane 30 j, ~150 annonces"
+    }
+   ]
+  },
+  "5070ti": {
+   "name": "RTX 5070 Ti",
+   "vram": "16 Go GDDR7",
+   "msrp_fr": 884,
+   "series": {
+    "de_low": [
+     [
+      "2026-01-15",
+      849
+     ],
+     [
+      "2026-02-15",
+      959
+     ],
+     [
+      "2026-03-15",
+      929
+     ],
+     [
+      "2026-04-15",
+      908
+     ],
+     [
+      "2026-05-15",
+      873
+     ],
+     [
+      "2026-06-15",
+      889
+     ],
+     [
+      "2026-07-15",
+      888
+     ],
+     [
+      "2026-07-29",
+      949
+     ],
+     [
+      "2026-10-04",
+      1200
+     ]
+    ],
+    "best_new_fr": [
+     [
+      "2026-07-01",
+      995
+     ],
+     [
+      "2026-12-10",
+      1499.99
+     ]
+    ],
+    "amazon": [
+     [
+      "2026-06-25",
+      965.99
+     ],
+     [
+      "2026-12-10",
+      1499.99
+     ]
+    ],
+    "median_fr": [
+     [
+      "2026-09-10",
+      1300
+     ],
+     [
+      "2026-11-09",
+      1505
+     ],
+     [
+      "2026-12-09",
+      1750
+     ]
+    ],
+    "ldlc": [
+     [
+      "2026-12-10",
+      1679.95
+     ]
+    ],
+    "used_lbc": [
+     [
+      "2026-09-28",
+      1050
+     ],
+     [
+      "2026-12-10",
+      1200.0
+     ]
+    ]
+   },
+   "offers_date": "2026-12-10",
+   "offers": [
+    {
+     "site": "Amazon",
+     "model": "MSI GeForce RTX 5070 Ti 16G VENTUS 3X OC",
+     "price": 1499.99,
+     "ship": 0.0
+    },
+    {
+     "site": "Cdiscount",
+     "model": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G",
+     "price": 1548.23,
+     "ship": 0.0
+    },
+    {
+     "site": "GrosBill",
+     "model": "PNY RTX 5070Ti 16GB Overclocked Triple Fan V1",
+     "price": 1549.99,
+     "ship": 0.0
+    },
+    {
+     "site": "Joybuy",
+     "model": "PNY GeForce RTX 5070 Ti OC",
+     "price": 1549.99,
+     "ship": 0.0
+    },
+    {
+     "site": "PC Componentes",
+     "model": "Palit GeForce RTX 5070Ti 16Go Gaming Pro-S",
+     "price": 1586.77,
+     "ship": 0.0
+    },
+    {
+     "site": "Pixmania",
+     "model": "PNY GeForce RTX 5070 Ti",
+     "price": 1649.99,
+     "ship": 0.0
+    },
+    {
+     "site": "LDLC",
+     "model": "Gainward GeForce RTX 5070 Ti Phoenix-S",
+     "price": 1679.95
+    },
+    {
+     "site": "Materiel.net",
+     "model": "Gigabyte GeForce RTX 5070 Ti EAGLE OC SFF 16G",
+     "price": 1719.95,
+     "ship": 0.0
+    },
+    {
+     "site": "Cybertek",
+     "model": "ASUS TUF Gaming GeForce RTX 5070 Ti OC White",
+     "price": 1799.99,
+     "ship": 0.0
+    }
+   ],
+   "used": [
+    {
+     "site": "LDLC reconditionné",
+     "price": 1199.99,
+     "note": "ASUS PRIME, exclu web, dispo à vérifier"
+    },
+    {
+     "site": "Leboncoin",
+     "price": 1250,
+     "note": "médiane 30 j (FlipDeal)"
+    },
+    {
+     "site": "Vinted",
+     "price": 1300,
+     "note": "médiane 30 j, part en ~2 jours"
+    }
+   ]
+  },
+  "5080": {
+   "name": "RTX 5080",
+   "vram": "16 Go GDDR7",
+   "msrp_fr": 1179,
+   "series": {
+    "de_low": [
+     [
+      "2026-01-15",
+      1238
+     ],
+     [
+      "2026-02-15",
+      1259
+     ],
+     [
+      "2026-03-15",
+      1219
+     ],
+     [
+      "2026-04-15",
+      1189
+     ],
+     [
+      "2026-05-15",
+      1148
+     ],
+     [
+      "2026-06-15",
+      1169
+     ],
+     [
+      "2026-07-15",
+      1179
+     ],
+     [
+      "2026-07-29",
+      1199
+     ],
+     [
+      "2026-10-04",
+      1540
+     ]
+    ],
+    "best_new_fr": [
+     [
+      "2026-06-24",
+      1409
+     ],
+     [
+      "2026-12-10",
+      1808.68
+     ]
+    ],
+    "amazon": [
+     [
+      "2026-10-28",
+      1839.99
+     ],
+     [
+      "2026-12-10",
+      2195.0
+     ]
+    ],
+    "median_fr": [
+     [
+      "2026-09-10",
+      1687
+     ],
+     [
+      "2026-11-09",
+      2140
+     ],
+     [
+      "2026-12-09",
+      2384
+     ]
+    ],
+    "ldlc": [
+     [
+      "2026-09-13",
+      1749.95
+     ],
+     [
+      "2026-10-09",
+      1849.95
+     ],
+     [
+      "2026-11-04",
+      2049.95
+     ],
+     [
+      "2026-11-09",
+      2129.95
+     ],
+     [
+      "2026-12-10",
+      2229.95
+     ]
+    ],
+    "used_lbc": [
+     [
+      "2026-11-27",
+      1750
+     ],
+     [
+      "2026-12-09",
+      1749
+     ],
+     [
+      "2026-12-10",
+      1900.0
+     ]
+    ]
+   },
+   "offers_date": "2026-12-10",
+   "offers": [
+    {
+     "site": "PC Componentes",
+     "model": "Palit RTX 5080 GamingPro OC 16GB",
+     "price": 1808.68,
+     "ship": 0.0
+    },
+    {
+     "site": "Alternate",
+     "model": "Zotac GeForce RTX 5080 SOLID OC White Edition",
+     "price": 2036.0,
+     "ship": 0.0
+    },
+    {
+     "site": "Cdiscount",
+     "model": "Zotac GeForce RTX 5080 SOLID CORE OC",
+     "price": 2049.99,
+     "ship": 0.0
+    },
+    {
+     "site": "Joybuy",
+     "model": "Inno3D RTX 5080 X3 OC 16 Go GDDR7 Reflex 2",
+     "price": 2099.99,
+     "ship": 0.0
+    },
+    {
+     "site": "Amazon",
+     "model": "Zotac GeForce RTX 5080 AMP Extreme Infinity 16GB GDDR7",
+     "price": 2195.0,
+     "ship": 0.0
+    },
+    {
+     "site": "1fodiscount",
+     "model": "Gigabyte GeForce RTX 5080 GAMING OC 16G",
+     "price": 2229.17,
+     "ship": 0.0
+    },
+    {
+     "site": "LDLC",
+     "model": "Gigabyte GeForce RTX 5080 WINDFORCE OC V2 SFF 16G",
+     "price": 2229.95
+    },
+    {
+     "site": "Fnac",
+     "model": "Gigabyte GeForce RTX 5080 MASTER ICE 16G",
+     "price": 2395.89,
+     "ship": 0.0
+    },
+    {
+     "site": "Materiel.net",
+     "model": "ASUS ROG Astral GeForce RTX 5080 OC",
+     "price": 2549.95,
+     "ship": 0.0
+    }
+   ],
+   "used": [
+    {
+     "site": "Leboncoin",
+     "price": 1725,
+     "note": "médiane 30 j (FlipDeal)"
+    },
+    {
+     "site": "Vinted",
+     "price": 1750,
+     "note": "médiane 30 j"
+    },
+    {
+     "site": "Leboncoin (cote racingtech)",
+     "price": 1890,
+     "note": "médiane lissée 7 j"
+    }
+   ]
+  }
+ },
+ "watchlist": [
+  {
+   "name": "RTX 5080 Ti / 5080 24 Go",
+   "status": "Pas sortie",
+   "note": "Rumeur forte d'annonce au CES 2027 (janvier). Plusieurs sources parlent d'un lancement « papier » sans stock, prix proche de l'ancien prix de la 5090. La gamme Super serait annulée."
+  }
+ ]
+}

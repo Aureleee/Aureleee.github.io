@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU desk · RTX 5070 → 5080</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/syne@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<style>
+:root{
+  --bg:#0b0b0b;--panel:#121211;--fg:#f1efe9;--dim:#8a8882;--line:#262624;--acc:#c8ff00;
+  --up:#eb6263;--down:#3ccf6a;--warn:#f2a600;
+  --display:"Syne",sans-serif;--body:"Inter",sans-serif;--mono:"JetBrains Mono",monospace;
+  color-scheme:dark
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px;flex-wrap:wrap}
+.mark{font:700 22px var(--display);text-decoration:none}.mark span{color:var(--acc)}
+h1{font:700 clamp(26px,5vw,44px)/1 var(--display);letter-spacing:-.02em}
+h2{font:700 18px var(--display);margin:0 0 10px}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)}
+.small{font-size:12px}
+.live{font:12px var(--mono);color:var(--dim)}.live b{color:var(--acc)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.25}}
+
+/* tickers */
+.tickers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.tk{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;transition:border-color .15s;text-align:left;color:inherit;font:inherit}
+.tk.on{border-color:var(--acc)}
+.tk .n{font:700 13px var(--mono);letter-spacing:.04em}
+.tk .p{font:700 26px var(--mono);margin:6px 0 2px}
+.tk .row{display:flex;gap:10px;font:12px var(--mono);flex-wrap:wrap}
+.up{color:var(--up)}.down{color:var(--down)}
+.badge{display:inline-block;font:700 11px var(--mono);padding:2px 7px;border-radius:4px;letter-spacing:.05em;margin-top:8px}
+.b-buy{background:var(--acc);color:#0b0b0b}.b-wait{background:#3a2a00;color:var(--warn)}.b-hot{background:#3a1414;color:var(--up)}.b-neu{background:#222;color:var(--fg)}
+
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.lg{display:flex;align-items:center;gap:6px;font:12px var(--body);color:var(--fg);background:#1a1a19;border:1px solid var(--line);border-radius:20px;padding:3px 10px;cursor:pointer;user-select:none}
+.lg i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.lg.off{opacity:.35}
+.chartbox{position:relative}
+canvas{width:100%;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:#1c1c1b;border:1px solid #3a3a37;border-radius:8px;padding:8px 10px;font:12px var(--mono);min-width:170px;display:none;z-index:5;box-shadow:0 6px 20px #0008}
+.tip .d{color:var(--dim);margin-bottom:4px}
+.tip .r{display:flex;justify-content:space-between;gap:14px}
+.tip .r i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:6px}
+.seg{display:flex;gap:4px}
+.seg button{background:#1a1a19;border:1px solid var(--line);color:var(--dim);font:12px var(--mono);padding:4px 9px;border-radius:6px;cursor:pointer}
+.seg button.on{color:var(--bg);background:var(--fg);border-color:var(--fg)}
+
+/* indicators */
+.ind{display:grid;grid-template-columns:1fr auto;gap:8px 10px;font:13px var(--body);align-items:baseline}
+.ind .v{font:700 14px var(--mono);text-align:right}
+.verdict{margin:14px 0 4px;padding:12px;border-radius:8px;background:#161615;border-left:3px solid var(--acc)}
+.verdict .t{font:700 15px var(--display);margin-bottom:4px}
+.verdict p{font-size:13px;color:#d6d4ce}
+
+table{width:100%;border-collapse:collapse;font:13px var(--body)}
+th{font:600 11px var(--mono);color:var(--dim);text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.05em}
+td{padding:7px 6px;border-bottom:1px solid #1c1c1b}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+th.num{text-align:right}
+tr.best td{background:#16190a}
+tr.best td:first-child{box-shadow:inset 3px 0 var(--acc)}
+.site{font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.watch{border:1px dashed #3a3a37}
+.foot{margin-top:24px;font-size:12px;color:var(--dim);line-height:1.6}
+.foot li{margin-left:16px}
+details summary{cursor:pointer;color:var(--dim);font:12px var(--mono);margin-top:8px}
+@media(max-width:820px){.grid,.two{grid-template-columns:1fr}.tickers{gap:6px}.tk{padding:9px}.tk .n span,.tk .dim.small,.tk .row .dim{display:none}.tk .n{font-size:11px}.tk .p{font-size:17px}.tk .row{font-size:11px}.badge{font-size:10px;padding:1px 5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <a href="/" class="mark">AH<span>.</span></a>
+      <h1>GPU desk</h1>
+      <div class="dim small">Nvidia uniquement · RTX 5070 → 5080 · marché français · 2026 → 2027</div>
+    </div>
+    <div class="live"><span class="dot"></span>dernier relevé <b id="upd">…</b></div>
+  </header>
+
+  <div class="tickers" id="tickers"></div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="chart-head">
+        <h2 id="ctitle">Prix</h2>
+        <div class="seg" id="range">
+          <button data-r="2026">2026</button>
+          <button data-r="6m">6 mois</button>
+          <button data-r="3m">3 mois</button>
+          <button data-r="all" class="on">2026→2027</button>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="chartbox"><canvas id="cv" height="380"></canvas><div class="tip" id="tip"></div></div>
+      <div class="dim small" style="margin-top:6px">Traits pleins : prix relevés. Pointillé : extrapolation linéaire des 120 derniers jours, pas une prévision. Traits verticaux : événements marché.</div>
+      <details><summary>voir les données en tableau</summary><div id="rawtable" style="overflow:auto;max-height:320px;margin-top:8px"></div></details>
+    </div>
+
+    <div class="panel">
+      <h2>Le moment d'acheter ?</h2>
+      <div class="ind" id="ind"></div>
+      <div class="verdict" id="verdict"></div>
+      <div class="dim small" style="margin-top:8px">Règles : ACHAT si le prix baisse de plus de 5 % sur 30 j et reste dans le bas de la fourchette 2026. HAUSSIER si la tendance 30 j dépasse +3 %. Sinon NEUTRE.</div>
+    </div>
+  </div>
+
+  <div class="two">
+    <div class="panel">
+      <h2>Neuf, par site <span class="dim small mono" id="odate"></span></h2>
+      <table id="offers"></table>
+      <div class="dim small" style="margin-top:6px">Plus bas prix affiché par marchand. Port en plus si indiqué. Vérifier la dispo avant d'acheter.</div>
+    </div>
+    <div class="panel">
+      <h2>Occasion & reconditionné</h2>
+      <table id="used"></table>
+      <div class="dim small" style="margin-top:6px">Leboncoin / Vinted = prix demandés, pas des prix de vente. Reconditionné marchand = garantie.</div>
+      <div class="panel watch" style="margin-top:12px" id="watch"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b style="color:var(--fg)">Méthode et sources</b>
+    <ul id="srcs"></ul>
+    <p style="margin-top:8px">Relevé automatique 2× par jour (GitHub Actions → <span class="mono">gpu/data.json</span>). Les points avant le 10/12/2026 viennent de relevés publiés et datés. Les points mensuels allemands sont placés au 15 du mois.</p>
+  </div>
+</div>
+
+<script>
+(async function(){
+const DATA = window.GPU_DATA || await fetch('data.json',{cache:'no-store'}).then(r=>r.json());
+const M = DATA.models, META = DATA.series_meta;
+const ORDER = ['ldlc','amazon','best_new_fr','used_lbc','median_fr','de_low'];
+const DAY = 864e5;
+const T = s => new Date(s+'T00:00:00Z').getTime();
+const fmt = v => v==null?'–':Math.round(v).toLocaleString('fr-FR')+' €';
+const fmt2 = v => v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const pct = v => (v>0?'+':'')+v.toFixed(1).replace('.',',')+' %';
+const fdate = t => new Date(t).toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+const NOW = T(DATA.updated.slice(0,10));
+const END = T('2027-03-31'), START = T('2026-01-01');
+
+let cur = new URLSearchParams(location.search).get('m') || '5070ti';
+if(!M[cur]) cur='5070ti';
+let range='all';
+const hidden = new Set();
+
+document.getElementById('upd').textContent = fdate(T(DATA.updated.slice(0,10))) + ' ' + DATA.updated.slice(11,16)+' UTC';
+
+// ---------- analytics ----------
+function pts(m,k){return (M[m].series[k]||[]).map(([d,v])=>[T(d),v])}
+function valAt(p,t){ // interpolation linéaire
+  if(!p.length||t<p[0][0]||t>p[p.length-1][0]) return null;
+  for(let i=1;i<p.length;i++) if(p[i][0]>=t){const [t0,v0]=p[i-1],[t1,v1]=p[i];return t1===t0?v1:v0+(v1-v0)*(t-t0)/(t1-t0)}
+  return p[p.length-1][1];
+}
+function refSeries(m){ // série de référence pour la tendance
+  for(const k of ['best_new_fr','ldlc','median_fr']){
+    const p=pts(m,k); if(p.length<2) continue;
+    const last=p[p.length-1][0];
+    if(NOW-last<10*DAY && p.some(x=>last-x[0]>=25*DAY && last-x[0]<=75*DAY)) return k;
+  }
+  return 'median_fr';
+}
+function momentum(m){
+  const k=refSeries(m), p=pts(m,k); const last=p[p.length-1];
+  // point le plus proche de J-30, sinon le plus ancien dans 75 j
+  let base=valAt(p,last[0]-30*DAY), span=30;
+  if(base==null){const c=p.filter(x=>last[0]-x[0]<=75*DAY)[0]; base=c[1]; span=Math.max(1,(last[0]-c[0])/DAY)}
+  return {k, v:(last[1]/base-1)*100*30/span};
+}
+function fit(m){ // régression linéaire sur 120 j, toutes séries neuves FR
+  const xs=[],ys=[];
+  for(const k of ['best_new_fr','ldlc','median_fr','amazon']){
+    const p=pts(m,k), last=p.length?p[p.length-1][1]:0;
+    for(const [t,v] of p) if(NOW-t<=120*DAY){xs.push(t);ys.push(v/(last||v))}
+  }
+  // on régresse le prix normalisé : pente relative/jour
+  if(xs.length<3) return null;
+  const n=xs.length, mx=xs.reduce((a,b)=>a+b)/n, my=ys.reduce((a,b)=>a+b)/n;
+  let sxy=0,sxx=0; xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2});
+  const slope=sxy/sxx; // fraction / ms
+  return {rel:slope*DAY};
+}
+function best(m){const o=M[m].offers||[];return o.length?o.reduce((a,b)=>a.price<b.price?a:b):null}
+function stats(m){
+  const b=best(m), mom=momentum(m), f=fit(m);
+  const allNew=[...pts(m,'best_new_fr'),...pts(m,'ldlc'),...pts(m,'amazon'),...pts(m,'de_low')].filter(x=>x[0]>=START);
+  const lo=Math.min(...allNew.map(x=>x[1])), hi=Math.max(...allNew.map(x=>x[1]));
+  const pos = b? (b.price-lo)/Math.max(1,hi-lo):null;
+  const prem = b? (b.price/M[m].msrp_fr-1)*100:null;
+  const u=pts(m,'used_lbc'); const used=u.length?u[u.length-1][1]:null;
+  const ces=T('2027-01-06'); const dCes=Math.round((ces-NOW)/DAY);
+  const perMonth = f&&b ? b.price*f.rel*30 : null;
+  let sig='NEUTRE', cls='b-neu';
+  if(mom.v<=-5 && pos<0.35){sig='ACHAT';cls='b-buy'}
+  else if(mom.v>3){sig='HAUSSIER';cls='b-hot'}
+  else if(mom.v<-1){sig='BAISSE';cls='b-wait'}
+  return {b,mom,f,lo,hi,pos,prem,used,dCes,perMonth,sig,cls};
+}
+
+// ---------- tickers ----------
+function tickers(){
+  const el=document.getElementById('tickers'); el.innerHTML='';
+  for(const m of ['5070','5070ti','5080'].filter(k=>M[k])){
+    const s=stats(m), d=document.createElement('button');
+    d.className='tk'+(m===cur?' on':'');
+    d.innerHTML=`<div class="n">${M[m].name.toUpperCase()} <span class="dim">· ${M[m].vram}</span></div>
+      <div class="p">${s.b?fmt(s.b.price):'–'}</div>
+      <div class="dim small">${s.b?s.b.site:''} · meilleur neuf</div>
+      <div class="row"><span class="${s.mom.v>0?'up':'down'}">${s.mom.v>0?'▲':'▼'} ${pct(s.mom.v)} 30 j</span><span class="dim">prix conseillé ${pct(s.prem)}</span></div>
+      <span class="badge ${s.cls}">${s.sig}</span>`;
+    d.onclick=()=>{cur=m;history.replaceState(null,'','?m='+m);render()};
+    el.appendChild(d);
+  }
+}
+
+// ---------- chart ----------
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), tip=document.getElementById('tip');
+let geo=null;
+function xRange(){
+  if(range==='2026') return [START,T('2026-12-31')];
+  if(range==='6m') return [NOW-182*DAY,NOW+15*DAY];
+  if(range==='3m') return [NOW-91*DAY,NOW+10*DAY];
+  return [START,END];
+}
+function draw(){
+  const dpr=devicePixelRatio||1, W=cv.clientWidth, H=Math.min(380,Math.max(260,W*0.62));
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const [x0,x1]=xRange(), pad={l:52,r:12,t:10,b:26};
+  const ser=ORDER.filter(k=>!hidden.has(k)&&pts(cur,k).length).map(k=>({k,p:pts(cur,k)}));
+  const s=stats(cur);
+  // projection depuis le meilleur prix actuel
+  let proj=null;
+  if(s.f&&s.b&&range==='all'){
+    const y0=s.b.price; proj=[[NOW,y0],[END,y0*(1+s.f.rel*(END-NOW)/DAY)]];
+  }
+  let vals=[]; ser.forEach(o=>o.p.forEach(([t,v])=>{if(t>=x0-40*DAY&&t<=x1)vals.push(v)}));
+  if(proj) vals.push(proj[1][1]*1.08, proj[1][1]*0.92);
+  vals.push(M[cur].msrp_fr);
+  let lo=Math.min(...vals), hi=Math.max(...vals); const padv=(hi-lo)*0.08||50; lo-=padv; hi+=padv;
+  const step=[50,100,200,250,500].find(st=>(hi-lo)/st<=6)||500;
+  lo=Math.floor(lo/step)*step; hi=Math.ceil(hi/step)*step;
+  const X=t=>pad.l+(t-x0)/(x1-x0)*(W-pad.l-pad.r), Y=v=>pad.t+(hi-v)/(hi-lo)*(H-pad.t-pad.b);
+  geo={X,Y,x0,x1,pad,W,H,ser,lo,hi};
+  // grid
+  ctx.font='11px JetBrains Mono, monospace'; ctx.textBaseline='middle';
+  for(let v=lo;v<=hi;v+=step){ctx.strokeStyle='#1e1e1d';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad.l,Y(v));ctx.lineTo(W-pad.r,Y(v));ctx.stroke();ctx.fillStyle='#8a8882';ctx.textAlign='right';ctx.fillText(v.toLocaleString('fr-FR'),pad.l-6,Y(v))}
+  // months
+  ctx.textAlign='center';ctx.textBaseline='top';
+  const d=new Date(x0); d.setUTCDate(1); d.setUTCHours(0,0,0,0);
+  const months=(x1-x0)/DAY/30, every=months>10?3:months>5?2:1;
+  for(let t=d.getTime();t<=x1;){const dt=new Date(t);if(t>=x0&&dt.getUTCMonth()%every===0){ctx.fillStyle='#8a8882';ctx.fillText(dt.toLocaleDateString('fr-FR',{month:'short',timeZone:'UTC'})+(dt.getUTCMonth()===0?' '+String(dt.getUTCFullYear()).slice(2):''),X(t),H-pad.b+8)}dt.setUTCMonth(dt.getUTCMonth()+1);t=dt.getTime()}
+  // future zone
+  if(NOW<x1){ctx.fillStyle='rgba(200,255,0,0.035)';ctx.fillRect(X(NOW),pad.t,X(x1)-X(NOW),H-pad.t-pad.b);ctx.fillStyle='#c8ff00';ctx.textAlign='left';ctx.fillText('aujourd’hui',X(NOW)+4,pad.t+2)}
+  // msrp
+  ctx.setLineDash([2,4]);ctx.strokeStyle='#5a5a56';ctx.beginPath();ctx.moveTo(pad.l,Y(M[cur].msrp_fr));ctx.lineTo(W-pad.r,Y(M[cur].msrp_fr));ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#8a8882';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('prix conseillé '+fmt(M[cur].msrp_fr),W-pad.r,Y(M[cur].msrp_fr)-3);
+  // events
+  ctx.textBaseline='top';
+  DATA.events.forEach((e,i)=>{const t=T(e.date);if(t<x0||t>x1)return;ctx.strokeStyle='#3a3a37';ctx.beginPath();ctx.moveTo(X(t),pad.t);ctx.lineTo(X(t),H-pad.b);ctx.stroke();ctx.fillStyle='#5f5d58';ctx.textAlign='center';ctx.fillText(String(i+1),X(t)+(i===DATA.events.length-1?0:0),H-pad.b-14)});
+  // projection band
+  if(proj){
+    const [a,b]=proj;ctx.fillStyle='rgba(200,255,0,0.07)';ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]*1.08));ctx.lineTo(X(b[0]),Y(b[1]*0.92));ctx.closePath();ctx.fill();
+    ctx.setLineDash([5,5]);ctx.strokeStyle='#c8ff00';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#c8ff00';ctx.textAlign='right';ctx.textBaseline='bottom';ctx.fillText('≈ '+fmt(b[1])+' fin mars',X(b[0])-2,Y(b[1])-4);
+  }
+  // series
+  ser.forEach(({k,p})=>{
+    const c=META[k].color; ctx.strokeStyle=c; ctx.lineWidth=2; ctx.lineJoin='round';
+    ctx.beginPath(); p.forEach(([t,v],i)=>i?ctx.lineTo(X(t),Y(v)):ctx.moveTo(X(t),Y(v))); ctx.stroke();
+    p.forEach(([t,v])=>{ctx.beginPath();ctx.arc(X(t),Y(v),p.length>40?1.5:3.5,0,7);ctx.fillStyle=c;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#121211';ctx.stroke()});
+  });
+}
+function hover(ev){
+  if(!geo) return;
+  const r=cv.getBoundingClientRect(), mx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left;
+  const {X,x0,x1,pad,W,ser}=geo;
+  const t=x0+(mx-pad.l)/(W-pad.l-pad.r)*(x1-x0);
+  // point le plus proche, toutes séries
+  let near=null,dmin=Infinity;ser.forEach(({p})=>p.forEach(([tt])=>{const d=Math.abs(X(tt)-mx);if(d<dmin){dmin=d;near=tt}}));
+  draw();
+  const ev2=DATA.events.map((e,i)=>({...e,i})).filter(e=>Math.abs(X(T(e.date))-mx)<8);
+  if((near==null||dmin>24)&&!ev2.length){tip.style.display='none';return}
+  let rows='';
+  if(near!=null&&dmin<=24){
+    ctx.strokeStyle='#8a8882';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(near),pad.t);ctx.lineTo(X(near),geo.H-pad.b);ctx.stroke();
+    ser.forEach(({k,p})=>{const hit=p.find(x=>Math.abs(X(x[0])-X(near))<3);if(hit)rows+=`<div class="r"><span><i style="background:${META[k].color}"></i>${META[k].label.split(' (')[0]}</span><b>${fmt(hit[1])}</b></div>`});
+  }
+  ev2.forEach(e=>rows+=`<div class="r dim" style="margin-top:4px">${e.i+1}. ${e.label}</div>`);
+  tip.innerHTML=`<div class="d">${fdate(near!=null&&dmin<=24?near:T(ev2[0].date))}</div>`+rows;
+  tip.style.display='block';
+  const left=Math.min(Math.max(mx+12,0),r.width-tip.offsetWidth-4);
+  tip.style.left=(mx+tip.offsetWidth+16>r.width?mx-tip.offsetWidth-12:left)+'px';tip.style.top='18px';
+}
+cv.addEventListener('mousemove',hover);cv.addEventListener('touchstart',hover,{passive:true});cv.addEventListener('touchmove',hover,{passive:true});
+cv.addEventListener('mouseleave',()=>{tip.style.display='none';draw()});
+addEventListener('resize',draw);
+document.querySelectorAll('#range button').forEach(b=>b.onclick=()=>{range=b.dataset.r;document.querySelectorAll('#range button').forEach(x=>x.classList.toggle('on',x===b));draw()});
+
+function legend(){
+  const el=document.getElementById('legend');el.innerHTML='';
+  ORDER.filter(k=>pts(cur,k).length).forEach(k=>{
+    const d=document.createElement('span');d.className='lg'+(hidden.has(k)?' off':'');
+    d.innerHTML=`<i style="background:${META[k].color}"></i>${META[k].label}`;
+    d.onclick=()=>{hidden.has(k)?hidden.delete(k):hidden.add(k);legend();draw()};
+    el.appendChild(d);
+  });
+}
+function rawtable(){
+  const ks=ORDER.filter(k=>pts(cur,k).length);
+  const dates=[...new Set(ks.flatMap(k=>M[cur].series[k].map(p=>p[0])))].sort();
+  let h='<table><tr><th>date</th>'+ks.map(k=>`<th class="num">${META[k].label.split(' (')[0]}</th>`).join('')+'</tr>';
+  dates.forEach(d=>{h+=`<tr><td class="mono">${d}</td>`+ks.map(k=>{const p=M[cur].series[k].find(x=>x[0]===d);return `<td class="num">${p?fmt(p[1]):''}</td>`}).join('')+'</tr>'});
+  document.getElementById('rawtable').innerHTML=h+'</table>';
+}
+
+// ---------- panels ----------
+function panels(){
+  const m=M[cur], s=stats(cur);
+  document.getElementById('ctitle').textContent=m.name+' · prix en France';
+  const ind=[
+    ['Meilleur prix neuf', s.b?`${fmt(s.b.price)} <span class="dim small">${s.b.site}</span>`:'–'],
+    ['Tendance 30 j', `<span class="${s.mom.v>0?'up':'down'}">${pct(s.mom.v)}</span>`],
+    ['vs prix conseillé ('+fmt(m.msrp_fr)+')', `<span class="up">${pct(s.prem)}</span>`],
+    ['Fourchette neuf 2026', `${fmt(s.lo)} → ${fmt(s.hi)}`],
+    ['Position dans la fourchette', `${Math.round(s.pos*100)} %`],
+    ['Coût d’attendre 1 mois', s.perMonth!=null?`<span class="${s.perMonth>0?'up':'down'}">${s.perMonth>0?'+':''}${fmt(s.perMonth)}</span>`:'–'],
+    ['Occasion vs meilleur neuf', s.used&&s.b?`${fmt(s.used)} <span class="dim small">(${pct((s.used/s.b.price-1)*100)})</span>`:'–'],
+    ['CES 2027', s.dCes>0?`J-${s.dCes}`:'passé'],
+  ];
+  document.getElementById('ind').innerHTML=ind.map(([a,b])=>`<div>${a}</div><div class="v">${b}</div>`).join('');
+  let t,p;
+  if(s.sig==='ACHAT'){t='Fenêtre d’achat';p='Le prix recule nettement et se rapproche du bas de l’année. C’est le genre de creux qui ne dure pas longtemps.'}
+  else if(s.sig==='HAUSSIER'){t='Pas de creux en vue';p=`Le prix monte encore (${pct(s.mom.v)} sur 30 j) et se situe en haut de sa fourchette 2026. Attendre ne fait pas baisser pour l’instant : au rythme actuel ça coûte environ ${fmt(Math.abs(s.perMonth||0))} par mois. Si tu en as besoin maintenant, prends le meilleur site du tableau. Le seul catalyseur proche est le CES (J-${s.dCes}) : une 5080 24 Go pourrait faire bouger la 5080 16 Go, mais un lancement sans stock ne changera rien.`}
+  else if(s.sig==='BAISSE'){t='Ça commence à baisser';p='Tendance légèrement négative. Mettre une alerte au prix plancher 2026 et attendre la confirmation sur 2 ou 3 relevés.'}
+  else {t='Marché plat';p='Pas de signal clair. Comparer avec l’occasion garantie et décider sur le besoin réel.'}
+  const v=document.getElementById('verdict');v.innerHTML=`<div class="t"><span class="badge ${s.cls}" style="margin:0 8px 0 0">${s.sig}</span>${t}</div><p>${p}</p>`;
+  v.style.borderLeftColor=s.sig==='ACHAT'?'var(--acc)':s.sig==='HAUSSIER'?'var(--up)':'var(--warn)';
+
+  const ldlc=(m.offers||[]).find(o=>o.site==='LDLC');
+  document.getElementById('odate').textContent='· '+(m.offers_date||'');
+  document.getElementById('offers').innerHTML='<tr><th>Site</th><th>Modèle</th><th class="num">Prix</th><th class="num">vs LDLC</th></tr>'+
+    (m.offers||[]).map((o,i)=>`<tr class="${i===0?'best':''}"><td class="site">${o.site}</td><td class="small">${o.model}</td><td class="num">${fmt2(o.price)}${o.ship?`<div class="dim small">+${fmt2(o.ship)} port</div>`:''}</td><td class="num ${ldlc&&o.price<ldlc.price?'down':'dim'}">${ldlc&&o.site!=='LDLC'?((o.price-ldlc.price>0?'+':'')+Math.round(o.price-ldlc.price)+' €'):'–'}</td></tr>`).join('');
+  document.getElementById('used').innerHTML='<tr><th>Où</th><th>Note</th><th class="num">Prix</th></tr>'+
+    (m.used||[]).map(o=>`<tr><td class="site">${o.site}</td><td class="small dim">${o.note||''}</td><td class="num">${fmt(o.price)}</td></tr>`).join('');
+  document.getElementById('watch').innerHTML=(DATA.watchlist||[]).map(w=>`<div class="n mono" style="font-weight:700">${w.name} <span class="badge b-neu" style="margin:0 0 0 6px">${w.status.toUpperCase()}</span></div><p class="small dim" style="margin-top:6px">${w.note}</p>`).join('');
+  document.getElementById('srcs').innerHTML=Object.entries(DATA.sources).map(([k,v])=>`<li><b style="color:${META[k].color}">${META[k].label}</b> : ${v}</li>`).join('')+DATA.events.map((e,i)=>`<li>Événement ${i+1} (${e.date}) : ${e.label}</li>`).join('');
+}
+function render(){tickers();legend();panels();rawtable();draw()}
+render();
+})();
+</script>
+</body>
+</html>
