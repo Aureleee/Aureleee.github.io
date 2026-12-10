@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T10:26Z",
+ "updated": "2026-12-10T12:20Z",
  "series_meta": {
   "ldlc": {
    "label": "LDLC (plus bas affiché)",
@@ -152,11 +152,6 @@
      "model": "PNY GeForce RTX 5070 12 Go OC",
      "price": 1046.68,
      "ship": 0.0
-    },
-    {
-     "site": "LDLC",
-     "model": "Gigabyte GeForce RTX 5070 WINDFORCE OC SFF 12G",
-     "price": 1119.95
     }
    ],
    "used": [
@@ -298,11 +293,6 @@
      "model": "PNY GeForce RTX 5070 Ti",
      "price": 1649.99,
      "ship": 0.0
-    },
-    {
-     "site": "LDLC",
-     "model": "Gainward GeForce RTX 5070 Ti Phoenix-S",
-     "price": 1679.95
     },
     {
      "site": "Materiel.net",
@@ -486,11 +476,6 @@
      "model": "Gigabyte GeForce RTX 5080 GAMING OC 16G",
      "price": 2229.17,
      "ship": 0.0
-    },
-    {
-     "site": "LDLC",
-     "model": "Gigabyte GeForce RTX 5080 WINDFORCE OC V2 SFF 16G",
-     "price": 2229.95
     },
     {
      "site": "Fnac",
