@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>pc-check</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 900px; margin: 60px auto; padding: 0 20px; color: #222; }
+  h1 { font-size: 28px; margin-bottom: 4px; }
+  p { color: #555; }
+  pre { background: #111; color: #eee; padding: 18px; border-radius: 8px; white-space: pre-wrap; word-break: break-all; font-size: 15px; }
+  button { font-size: 20px; padding: 14px 28px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+  button:active { background: #1d4ed8; }
+  ol { line-height: 1.8; }
+</style>
+</head>
+<body>
+<h1>pc-check</h1>
+<p>Audit d'un PC Windows. Lecture seule, rien n'est installé.</p>
+<ol>
+  <li>Clic droit sur Démarrer &gt; <b>Terminal (admin)</b></li>
+  <li>Cliquer sur le bouton bleu</li>
+  <li>Clic droit dans le terminal pour coller, puis Entrée</li>
+</ol>
+<pre id="cmd">Set-ExecutionPolicy Bypass -Scope Process -Force; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm https://raw.githubusercontent.com/Aureleee/aureleee.github.io/main/pc-check/run.ps1 | iex</pre>
+<button id="b" onclick="copy()">Copier la commande</button>
+<script>
+function copy() {
+  var t = document.getElementById('cmd').innerText;
+  var b = document.getElementById('b');
+  function done() { b.innerText = 'Copié'; setTimeout(function () { b.innerText = 'Copier la commande'; }, 2000); }
+  if (navigator.clipboard) { navigator.clipboard.writeText(t).then(done, fallback); } else { fallback(); }
+  function fallback() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById('cmd'));
+    var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { document.execCommand('copy'); done(); } catch (e) {}
+  }
+}
+</script>
+</body>
+</html>
