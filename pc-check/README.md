@@ -30,6 +30,7 @@ Hors ligne : copier le dossier `pc-check` sur une clé USB et double-cliquer sur
 | CPU | modèle, cœurs, threads |
 | RAM | total, nombre de barrettes (dual channel), tailles identiques, XMP/EXPO actif, RAM vue par Windows |
 | GPU | carte dédiée présente, driver à jour, écran branché sur le GPU (pas la carte mère), VRAM cohérente avec le modèle (carte trafiquée), température au repos, PCIe x16 |
+| Garantie GPU | fabricant de la carte (ASUS, MSI...), S/N si lisible, lien de vérification ASUS |
 | Écran | fréquence actuelle vs fréquence max annoncée |
 | Stockage | santé SMART, usure SSD, heures, erreurs, espace libre, débit séquentiel (winsat) |
 | Stabilité | erreurs WHEA, écrans bleus, arrêts brutaux, crash du driver GPU sur 30 jours |

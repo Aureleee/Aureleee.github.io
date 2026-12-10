@@ -184,6 +184,20 @@ Invoke-Check 'Carte graphique' {
     else { Add-Result 'GPU' 'FAIL' 'Aucune carte graphique dediee detectee' }
     $ctx.dgpu = $dgpu
 
+    # Fabricant de la carte (ASUS, MSI...) via l identifiant PCI du sous-systeme
+    if ($dgpu -and ([string]$dgpu.PNPDeviceID -match 'SUBSYS_([0-9A-F]{4})([0-9A-F]{4})')) {
+        $subId = $Matches[1]; $subVen = $Matches[2]
+        $vendors = @{
+            '1043' = 'ASUS'; '1462' = 'MSI'; '1458' = 'Gigabyte'; '3842' = 'EVGA'; '19DA' = 'Zotac';
+            '1569' = 'Palit'; '10B0' = 'Gainward'; '1B4C' = 'KFA2 / Galax'; '196E' = 'PNY'; '10DE' = 'NVIDIA (Founders Edition)';
+            '7377' = 'Colorful'; '1DA2' = 'Sapphire'; '148C' = 'PowerColor'; '1682' = 'XFX'; '1849' = 'ASRock'; '1EAE' = 'XFX'
+        }
+        $brand = 'inconnu (code ' + $subVen + ')'
+        if ($vendors.ContainsKey($subVen)) { $brand = $vendors[$subVen] }
+        $ctx.gpuBrand = $brand
+        Add-Result 'GPU' 'INFO' ("Fabricant de la carte : {0} (ID PCI {1}:{2})" -f $brand, $subVen, $subId)
+    }
+
     if ($dgpu -and $dgpu.DriverDate) {
         $age = ((Get-Date) - $dgpu.DriverDate).TotalDays
         if ($age -gt 365) { Add-Result 'GPU' 'WARN' ("Driver GPU vieux de {0} jours : a mettre a jour" -f [int]$age) }
@@ -220,6 +234,11 @@ Invoke-Check 'Carte graphique' {
     Add-Result 'GPU' 'INFO' ("Temperature au repos {0} C, ventilos {1} %, limite de puissance {2} W" -f $f[3], $f[9], $f[4])
     $ctx.gpuName = $name
 
+    # Numero de serie (souvent masque par NVIDIA sur les GeForce)
+    $sn = ([string](& $smi '--query-gpu=serial' '--format=csv,noheader' 2>$null | Select-Object -First 1)).Trim()
+    if ($sn -and $sn -notmatch 'N/A|Not Supported|^0+$') { Add-Result 'GPU' 'INFO' ("Numero de serie lu par le driver : " + $sn) }
+    else { Add-Result 'GPU' 'INFO' 'Numero de serie illisible par logiciel (normal sur GeForce) : lire l etiquette S/N sur la carte ou la boite' }
+
     # Coherence nom / VRAM (detecte les cartes trafiquees ou BIOS flashe)
     $table = @(
         @('5090', 32), @('5080', 16), @('5070 Ti', 16), @('5070', 12),
@@ -246,6 +265,21 @@ Invoke-Check 'Carte graphique' {
         if ($wc -ge $wm) { Add-Result 'GPU' 'OK' ("PCIe x{0} (max x{1}) : carte dans le bon slot" -f $wc, $wm) }
         else { Add-Result 'GPU' 'WARN' ("PCIe x{0} au lieu de x{1} : carte mal enfoncee ou dans le mauvais slot" -f $wc, $wm) }
     }
+}
+
+# ---------------------------------------------------------------------
+Invoke-Check 'Garantie carte graphique' {
+    $b = [string]$ctx.gpuBrand
+    $links = @{
+        'ASUS'     = 'https://www.asus.com/support/warranty-status-inquiry/'
+    }
+    Add-Result 'Garantie' 'INFO' 'Le statut de garantie ne se lit pas depuis Windows : il faut le S/N de l etiquette'
+    if ($links.ContainsKey($b)) {
+        Add-Result 'Garantie' 'INFO' ("Verifier sur le site {0} : {1}" -f $b, $links[$b])
+    } elseif ($b) {
+        Add-Result 'Garantie' 'INFO' ("Chercher la page garantie {0} avec le S/N" -f $b)
+    }
+    Add-Result 'Garantie' 'INFO' 'Demander la facture d origine au vendeur (date d achat = debut de garantie)'
 }
 
 # ---------------------------------------------------------------------
