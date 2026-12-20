@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T12:26Z",
+ "updated": "2026-12-20T21:40Z",
  "series_meta": {
   "ldlc": {
    "label": "LDLC (plus bas affiché)",
@@ -479,7 +479,7 @@
      ],
      [
       "2026-12-20",
-      1549.99
+      1599.9
      ]
     ],
     "median_fr": [
@@ -596,15 +596,15 @@
    "offers_date": "2026-12-20",
    "offers": [
     {
-     "site": "Amazon",
-     "model": "PNY RTX 5070Ti 16GB Overclocked Triple Fan V1",
+     "site": "Joybuy",
+     "model": "PNY GeForce RTX 5070 Ti OC",
      "price": 1549.99,
      "ship": 0.0
     },
     {
-     "site": "Joybuy",
-     "model": "PNY GeForce RTX 5070 Ti OC",
-     "price": 1549.99,
+     "site": "Alternate",
+     "model": "MSI GeForce RTX 5070 Ti 16G VENTUS 3X OC",
+     "price": 1571.0,
      "ship": 0.0
     },
     {
@@ -617,6 +617,12 @@
      "site": "PC Componentes",
      "model": "Palit GeForce RTX 5070Ti 16Go Gaming Pro-S",
      "price": 1586.77,
+     "ship": 0.0
+    },
+    {
+     "site": "Amazon",
+     "model": "Zotac GeForce RTX 5070 Ti SOLID OC SFF",
+     "price": 1599.9,
      "ship": 0.0
     },
     {
@@ -637,15 +643,9 @@
      "ship": 0.0
     },
     {
-     "site": "Fnac",
+     "site": "Topbiz",
      "model": "Inno3D Force RTX 5070 Ti X3",
-     "price": 1740.87,
-     "ship": 0.0
-    },
-    {
-     "site": "Alternate",
-     "model": "ASUS TUF Gaming GeForce RTX 5070 Ti OC",
-     "price": 1835.0,
+     "price": 1739.59,
      "ship": 0.0
     }
    ],
@@ -988,6 +988,12 @@
      "site": "Materiel.net",
      "model": "Gainward RTX 5080 Python III 16 Go",
      "price": 2249.95,
+     "ship": 0.0
+    },
+    {
+     "site": "1fodiscount",
+     "model": "Gigabyte GeForce RTX 5080 AERO OC SFF 16G",
+     "price": 2267.14,
      "ship": 0.0
     }
    ],
