@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:10Z",
+ "updated": "2026-12-22T23:13Z",
  "series_meta": {
   "ldlc": {
    "label": "LDLC (plus bas affiché)",
@@ -177,7 +177,7 @@
      ],
      [
       "2026-12-22",
-      1010.77
+      999.99
      ]
     ],
     "median_fr": [
@@ -322,15 +322,21 @@
      "ship": 0.0
     },
     {
-     "site": "Cdiscount",
-     "model": "MSI GeForce RTX 5070 12G VENTUS 2X OC",
-     "price": 1005.17,
+     "site": "Amazon",
+     "model": "ASUS TUF Gaming GeForce RTX 5070 OC",
+     "price": 999.99,
      "ship": 0.0
     },
     {
-     "site": "Amazon",
+     "site": "Cybertek",
      "model": "Gigabyte GeForce RTX 5070 WINDFORCE OC SFF 12G",
-     "price": 1010.77,
+     "price": 999.99,
+     "ship": 0.0
+    },
+    {
+     "site": "Cdiscount",
+     "model": "MSI GeForce RTX 5070 12G VENTUS 2X OC",
+     "price": 1005.17,
      "ship": 0.0
     },
     {
@@ -342,24 +348,19 @@
     {
      "site": "1fodiscount",
      "model": "Palit GeForce RTX 5070 12Go Infinity 3 OC",
-     "price": 1102.74,
-     "ship": 0.0
-    },
-    {
-     "site": "LDLC",
-     "model": "Gigabyte GeForce RTX 5070 WINDFORCE OC SFF 12G",
-     "price": 1119.95
-    },
-    {
-     "site": "GrosBill",
-     "model": "ASUS TUF Gaming GeForce RTX 5070 OC",
-     "price": 1179.99,
+     "price": 1108.37,
      "ship": 0.0
     },
     {
      "site": "Materiel.net",
      "model": "Gigabyte AORUS RTX 5070 INFINITY 12 Go",
      "price": 1299.95,
+     "ship": 0.0
+    },
+    {
+     "site": "Pixmania",
+     "model": "Zotac GeForce RTX 5070 Twin Edge",
+     "price": 2832.37,
      "ship": 0.0
     }
    ],
@@ -469,7 +470,7 @@
      ],
      [
       "2026-12-22",
-      1499.99
+      1549.99
      ]
     ],
     "amazon": [
@@ -527,7 +528,7 @@
      ],
      [
       "2026-12-22",
-      1499.99
+      1549.99
      ]
     ],
     "median_fr": [
@@ -661,8 +662,8 @@
    "offers": [
     {
      "site": "Amazon",
-     "model": "ASUS PRIME GeForce RTX 5070 Ti OC",
-     "price": 1499.99,
+     "model": "PNY RTX 5070Ti 16GB Overclocked Triple Fan V1",
+     "price": 1549.99,
      "ship": 0.0
     },
     {
@@ -690,26 +691,33 @@
      "ship": 0.0
     },
     {
-     "site": "LDLC",
-     "model": "Gainward GeForce RTX 5070 Ti Phoenix-S",
-     "price": 1679.95
+     "site": "1fodiscount",
+     "model": "Zotac GAMING GeForce RTX 5070 Ti 16 Go GDDR7 SOLID CORE OC Triple Fan",
+     "price": 1593.95,
+     "ship": 0.0
     },
     {
-     "site": "Materiel.net",
+     "site": "GrosBill",
      "model": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G",
-     "price": 1699.95,
+     "price": 1649.99,
      "ship": 0.0
     },
     {
      "site": "Topbiz",
      "model": "Inno3D Force RTX 5070 Ti X3",
-     "price": 1739.09,
+     "price": 1734.99,
+     "ship": 0.0
+    },
+    {
+     "site": "Materiel.net",
+     "model": "Gainward RTX 5070 Ti Phoenix-S GS 16 Go",
+     "price": 1749.95,
      "ship": 0.0
     },
     {
      "site": "Fnac",
      "model": "PNY GEFORCE RTX 5070 Ti 16GB",
-     "price": 2081.82,
+     "price": 2044.09,
      "ship": 0.0
     }
    ],
@@ -887,7 +895,7 @@
      ],
      [
       "2026-12-22",
-      2045.9
+      2119.0
      ]
     ],
     "median_fr": [
@@ -1052,15 +1060,15 @@
      "ship": 0.0
     },
     {
-     "site": "Amazon",
-     "model": "Zotac GeForce RTX 5080 SOLID OC White Edition",
-     "price": 2045.9,
-     "ship": 0.0
-    },
-    {
      "site": "Alternate",
      "model": "Inno3D RTX 5080 X3 OC 16 Go GDDR7 Blanc",
      "price": 2080.0,
+     "ship": 0.0
+    },
+    {
+     "site": "Topbiz",
+     "model": "Gainward RTX 5080 Phoenix V1 16 Go",
+     "price": 2099.0,
      "ship": 0.0
     },
     {
@@ -1070,26 +1078,27 @@
      "ship": 0.0
     },
     {
+     "site": "Amazon",
+     "model": "Gigabyte GeForce RTX 5080 WINDFORCE OC SFF 16G",
+     "price": 2119.0,
+     "ship": 0.0
+    },
+    {
      "site": "GrosBill",
      "model": "ASUS PRIME GeForce RTX 5080 OC",
      "price": 2149.99,
      "ship": 0.0
     },
     {
-     "site": "LDLC",
-     "model": "Gigabyte GeForce RTX 5080 WINDFORCE OC V2 SFF 16G",
-     "price": 2229.95
+     "site": "1fodiscount",
+     "model": "Gigabyte GeForce RTX 5080 GAMING OC 16G",
+     "price": 2229.98,
+     "ship": 0.0
     },
     {
      "site": "Materiel.net",
      "model": "Gainward RTX 5080 Python III 16 Go",
      "price": 2249.95,
-     "ship": 0.0
-    },
-    {
-     "site": "1fodiscount",
-     "model": "Gigabyte GeForce RTX 5080 AERO OC SFF 16G",
-     "price": 2311.23,
      "ship": 0.0
     },
     {
