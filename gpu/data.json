@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:59Z",
+ "updated": "2026-12-25T13:57Z",
  "series_meta": {
   "ldlc": {
    "label": "LDLC (plus bas affiché)",
@@ -128,6 +128,10 @@
      [
       "2026-12-24",
       939.99
+     ],
+     [
+      "2026-12-25",
+      939.99
      ]
     ],
     "amazon": [
@@ -193,6 +197,10 @@
      ],
      [
       "2026-12-24",
+      999.99
+     ],
+     [
+      "2026-12-25",
       999.99
      ]
     ],
@@ -336,10 +344,14 @@
      [
       "2026-12-24",
       850.0
+     ],
+     [
+      "2026-12-25",
+      850.0
      ]
     ]
    },
-   "offers_date": "2026-12-24",
+   "offers_date": "2026-12-25",
    "offers": [
     {
      "site": "Joybuy",
@@ -382,11 +394,6 @@
      "model": "Palit GeForce RTX 5070 12Go Infinity 3 OC",
      "price": 1108.37,
      "ship": 0.0
-    },
-    {
-     "site": "LDLC",
-     "model": "Gigabyte GeForce RTX 5070 WINDFORCE OC SFF 12G",
-     "price": 1119.95
     },
     {
      "site": "GrosBill",
@@ -510,6 +517,10 @@
      [
       "2026-12-24",
       1487.59
+     ],
+     [
+      "2026-12-25",
+      1487.59
      ]
     ],
     "amazon": [
@@ -575,6 +586,10 @@
      ],
      [
       "2026-12-24",
+      1530.0
+     ],
+     [
+      "2026-12-25",
       1530.0
      ]
     ],
@@ -718,10 +733,14 @@
      [
       "2026-12-24",
       1200.0
+     ],
+     [
+      "2026-12-25",
+      1200.0
      ]
     ]
    },
-   "offers_date": "2026-12-24",
+   "offers_date": "2026-12-25",
    "offers": [
     {
      "site": "PC Componentes",
@@ -754,17 +773,6 @@
      "ship": 0.0
     },
     {
-     "site": "Darty",
-     "model": "Gigabyte GeForce RTX 5070 Ti AERO OC 16G",
-     "price": 1646.95,
-     "ship": 0.0
-    },
-    {
-     "site": "LDLC",
-     "model": "Gainward GeForce RTX 5070 Ti Phoenix-S",
-     "price": 1679.95
-    },
-    {
      "site": "Topbiz",
      "model": "Inno3D Force RTX 5070 Ti X3",
      "price": 1739.49,
@@ -779,7 +787,7 @@
     {
      "site": "Fnac",
      "model": "PNY GEFORCE RTX 5070 Ti 16GB",
-     "price": 2013.99,
+     "price": 2050.96,
      "ship": 0.0
     }
    ],
@@ -908,6 +916,10 @@
      [
       "2026-12-24",
       1884.29
+     ],
+     [
+      "2026-12-25",
+      1884.29
      ]
     ],
     "amazon": [
@@ -973,6 +985,10 @@
      ],
      [
       "2026-12-24",
+      2161.39
+     ],
+     [
+      "2026-12-25",
       2161.39
      ]
     ],
@@ -1136,10 +1152,14 @@
      [
       "2026-12-24",
       1900.0
+     ],
+     [
+      "2026-12-25",
+      1900.0
      ]
     ]
    },
-   "offers_date": "2026-12-24",
+   "offers_date": "2026-12-25",
    "offers": [
     {
      "site": "PC Componentes",
@@ -1188,11 +1208,6 @@
      "model": "Gigabyte GeForce RTX 5080 AERO OC SFF 16G",
      "price": 2161.39,
      "ship": 0.0
-    },
-    {
-     "site": "LDLC",
-     "model": "Gigabyte GeForce RTX 5080 WINDFORCE OC V2 SFF 16G",
-     "price": 2229.95
     },
     {
      "site": "Materiel.net",
