@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:14Z",
+ "updated": "2026-12-26T21:55Z",
  "series_meta": {
   "ldlc": {
    "label": "LDLC (plus bas affiché)",
@@ -411,8 +411,8 @@
     },
     {
      "site": "1fodiscount",
-     "model": "Palit GeForce RTX 5070 12Go Infinity 3 OC",
-     "price": 1108.37,
+     "model": "Gigabyte GeForce RTX 5070 EAGLE OC ICE SFF 12G",
+     "price": 1077.5,
      "ship": 0.0
     },
     {
@@ -825,7 +825,7 @@
     {
      "site": "Topbiz",
      "model": "Inno3D Force RTX 5070 Ti X3",
-     "price": 1734.79,
+     "price": 1739.19,
      "ship": 0.0
     },
     {
@@ -837,7 +837,7 @@
     {
      "site": "Fnac",
      "model": "PNY GEFORCE RTX 5070 Ti 16GB",
-     "price": 2050.96,
+     "price": 2004.25,
      "ship": 0.0
     }
    ],
@@ -1225,7 +1225,7 @@
      ],
      [
       "2026-12-26",
-      1899.0
+      1900.0
      ]
     ]
    },
@@ -1268,9 +1268,15 @@
      "ship": 0.0
     },
     {
-     "site": "GrosBill",
-     "model": "ASUS PRIME GeForce RTX 5080 OC",
-     "price": 2149.99,
+     "site": "Fnac",
+     "model": "Gigabyte GeForce RTX 5080 WINDFORCE OC SFF 16G",
+     "price": 2144.97,
+     "ship": 0.0
+    },
+    {
+     "site": "Darty",
+     "model": "Gigabyte GeForce RTX 5080 GAMING OC 16G",
+     "price": 2220.52,
      "ship": 0.0
     },
     {
@@ -1285,27 +1291,21 @@
      "ship": 0.0
     },
     {
+     "site": "GrosBill",
+     "model": "Gigabyte GeForce RTX 5080 MASTER 16G",
+     "price": 2315.69,
+     "ship": 0.0
+    },
+    {
      "site": "Cybertek",
      "model": "Gigabyte GeForce RTX 5080 MASTER ICE 16G",
      "price": 2499.99,
      "ship": 0.0
     },
     {
-     "site": "Fnac",
-     "model": "ASUS ROG Astral GeForce RTX 5080 OC",
-     "price": 2759.5,
-     "ship": 0.0
-    },
-    {
-     "site": "Darty",
-     "model": "Palit RTX 5080 GamingPro 16GB",
-     "price": 3058.07,
-     "ship": 0.0
-    },
-    {
      "site": "Pixmania",
-     "model": "PNY GeForce RTX 5080 Slim OC 16 Go GDDR7",
-     "price": 5234.6,
+     "model": "ASUS PRIME GeForce RTX 5080 16GB GDDR7",
+     "price": 6090.38,
      "ship": 0.0
     }
    ],
