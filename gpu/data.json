@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T01:57Z",
+ "updated": "2026-12-29T15:06Z",
  "series_meta": {
   "ldlc": {
    "label": "LDLC (plus bas affiché)",
@@ -913,12 +913,6 @@
      "ship": 0.0
     },
     {
-     "site": "Darty",
-     "model": "Zotac GeForce RTX 5070 Ti SOLID OC SFF",
-     "price": 1698.61,
-     "ship": 0.0
-    },
-    {
      "site": "Materiel.net",
      "model": "Gainward RTX 5070 Ti Phoenix-S GS 16 Go",
      "price": 1749.95,
@@ -1167,7 +1161,7 @@
      ],
      [
       "2026-12-29",
-      2279.06
+      2119.0
      ]
     ],
     "median_fr": [
@@ -1412,15 +1406,15 @@
      "ship": 0.0
     },
     {
-     "site": "GrosBill",
-     "model": "Gigabyte GeForce RTX 5080 AERO OC SFF 16G",
-     "price": 2213.31,
+     "site": "Amazon",
+     "model": "Gigabyte GeForce RTX 5080 WINDFORCE OC SFF 16G",
+     "price": 2119.0,
      "ship": 0.0
     },
     {
-     "site": "Darty",
-     "model": "Gigabyte GeForce RTX 5080 GAMING OC 16G",
-     "price": 2220.35,
+     "site": "GrosBill",
+     "model": "Gigabyte GeForce RTX 5080 AERO OC SFF 16G",
+     "price": 2213.31,
      "ship": 0.0
     },
     {
@@ -1432,12 +1426,6 @@
      "site": "Materiel.net",
      "model": "Gainward RTX 5080 Python III 16 Go",
      "price": 2249.95,
-     "ship": 0.0
-    },
-    {
-     "site": "Amazon",
-     "model": "MSI GeForce RTX 5080 16G GAMING TRIO OC WHITE",
-     "price": 2279.06,
      "ship": 0.0
     },
     {
