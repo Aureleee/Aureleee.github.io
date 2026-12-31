@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vérification groupe 24</title>
+<title>Vérification des résultats, groupe 24</title>
 <meta name="robots" content="noindex">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -26,10 +26,10 @@ header p{color:var(--lime);margin:.3em 0;max-width:65ch}
 #st{font-size:14px;color:var(--mut)}
 </style>
 <header><div>
-<h1>Vérifier à la main nos résultats</h1>
+<h1>Vérification des résultats</h1>
 <p>Projet NLP, groupe 24. Environ 25 minutes.</p>
 </div></header>
-<div id="bar"><div><label for="nm">Ton prénom</label><input id="nm" placeholder="ex. Claude François" autocomplete="given-name"><div id="prog"><i></i></div><span id="st">0 / 90</span></div></div>
+<div id="bar"><div><label for="nm">Prénom</label><input id="nm" placeholder="ex. Claude François" autocomplete="given-name"><div id="prog"><i></i></div><span id="st">0 / 90</span></div></div>
 <main>
 <style>
 .ctx{border-left:4px solid var(--top);padding:4px 0 4px 16px;margin:28px 0}
@@ -54,16 +54,16 @@ section{margin-top:40px}
 <p><b>Le projet.</b> On demande à deux petits LLM (Qwen2.5-1.5B-Instruct et SmolLM2-1.7B-Instruct) si une critique de film est positive ou négative, sans exemple (zero-shot). On compare leur précision sur des phrases avec négation (« not », « never », « n't »…) et sur des phrases sans négation.</p>
 <p><b>Les phrases.</b> Toutes les phrases ci-dessous sont réelles. Elles viennent de SST-2 (Stanford Sentiment Treebank), un jeu de données de phrases tirées de critiques de films publiées sur Rotten Tomatoes. Rien n'a été inventé ni généré par une IA. Elles sont en minuscules et la ponctuation est séparée par des espaces, c'est le format d'origine.</p>
 <p><b>Le label.</b> Chaque phrase a un label officiel, <span class="lab pos">positif</span> ou <span class="lab neg">négatif</span>, donné par des annotateurs humains lors de la création de SST-2.</p>
-<p><b>Pourquoi ce formulaire.</b> Notre plan de vérification dit que deux humains classent les erreurs des modèles à la main, et qu'on mesure leur accord. Une première passe a été faite par une IA (Claude). Tes réponses servent à vérifier cette passe. Réponds sans chercher ce que l'IA a dit. Tes réponses restent gardées dans ton navigateur, tu peux fermer la page et revenir plus tard sur le même appareil.</p>
+<p><b>Pourquoi ce formulaire.</b> Notre plan de vérification dit que deux humains classent les erreurs des modèles à la main, et qu'on mesure leur accord. Une première passe a été faite par une IA (Claude). Ce formulaire sert à vérifier cette passe. Il faut répondre sans chercher ce que l'IA a dit. Les réponses restent gardées dans le navigateur, il est possible de fermer la page et de revenir plus tard sur le même appareil.</p>
 </div>
 <section id="pa"><h2>Partie 1. Le label officiel est-il juste ? (30 phrases)</h2>
-<p>Sur chacune de ces phrases, un des deux modèles s'est trompé, il a répondu l'inverse du label. On veut savoir si c'est vraiment une erreur du modèle.</p>
-<p><b>Oui</b> le sentiment est clair et le label est juste. <b>À peu près</b> la phrase est mitigée ou ironique, on peut hésiter. <b>Non</b> le label officiel me semble faux.</p>
+<p>Sur chacune de ces phrases, un des deux modèles s'est trompé, il a répondu l'inverse du label. La question est de savoir s'il s'agit vraiment d'une erreur du modèle.</p>
+<p><b>Oui</b> le sentiment est clair et le label est juste. <b>À peu près</b> la phrase est mitigée ou ironique, on peut hésiter. <b>Non</b> le label officiel semble faux.</p>
 <div id="la"></div></section>
 <section id="pb"><h2>Partie 2. Y a-t-il une négation ? (60 phrases)</h2>
-<p>Pour chaque phrase, dis si elle contient une négation qui porte sur ce qui est dit (not, no, never, n't, nothing, without, none…). Une négation implicite (« hardly », « fails to », « lack of ») compte comme <b>à peu près</b>.</p>
+<p>Pour chaque phrase, indiquer si elle contient une négation qui porte sur ce qui est dit (not, no, never, n't, nothing, without, none…). Une négation implicite (« hardly », « fails to », « lack of ») compte comme <b>à peu près</b>.</p>
 <div id="lb"></div></section>
-<div id="end"><h2>Fini ?</h2><p>Clique sur le bouton, ça télécharge un PDF avec toutes tes réponses. Envoie ce PDF à Aurèle.</p><button id="pdf">Télécharger mes réponses (PDF)</button> <span id="save"></span></div>
+<div id="end"><h2>Envoi des réponses</h2><p>Le bouton télécharge un PDF avec toutes les réponses. Ce PDF est à envoyer à Aurèle.</p><button id="pdf">Télécharger mes réponses (PDF)</button> <span id="save"></span></div>
 </main>
 <script>
 {
@@ -80,11 +80,11 @@ function paint(){document.querySelectorAll('.bt').forEach(b=>b.querySelectorAll(
 function local(){try{localStorage.setItem('g24ans',JSON.stringify(ans))}catch(e){}}
 try{Object.assign(ans,JSON.parse(localStorage.getItem('g24ans')||'{}'))}catch(e){}
 paint();
-document.addEventListener('click',e=>{const b=e.target.closest('.bt button');if(!b)return;if(!nm.value.trim()){nm.focus();sv.textContent='Écris ton prénom en haut d\'abord.';st.textContent='Prénom ?';return}ans[b.parentNode.dataset.k]=b.dataset.v;local();paint();sv.textContent=''});
+document.addEventListener('click',e=>{const b=e.target.closest('.bt button');if(!b)return;if(!nm.value.trim()){nm.focus();sv.textContent='Indiquer d\'abord le prénom en haut.';st.textContent='Prénom ?';return}ans[b.parentNode.dataset.k]=b.dataset.v;local();paint();sv.textContent=''});
 nm.addEventListener('change',()=>{try{localStorage.setItem('g24name',nm.value.trim())}catch(e){}});
 const txt=()=>'Vérif groupe 24, '+(nm.value.trim()||'?')+' ('+Object.keys(ans).length+'/90)\n'+Object.keys(ans).sort((a,b)=>a[0]===b[0]?parseInt(a.slice(1))-parseInt(b.slice(1)):a<b?-1:1).map(k=>k+C[ans[k]]).join(' ');
 document.getElementById('pdf').addEventListener('click',()=>{
-if(!window.jspdf){sv.textContent='Le PDF se charge encore, réessaie dans 2 secondes.';return}
+if(!window.jspdf){sv.textContent='Le PDF se charge encore, réessayer dans 2 secondes.';return}
 const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});const W=180;let y=18;
 const fix=t=>t.replace(/[^\x00-\xff]/g,c=>({'’':"'",'–':'-','—':'-','…':'...','œ':'oe'}[c]||'?'));
 const line=(t,sz,bold,gap)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(sz);const L=doc.splitTextToSize(fix(t),W);for(const l of L){if(y>282){doc.addPage();y=18}doc.text(l,15,y);y+=sz*0.42}y+=gap||0};
