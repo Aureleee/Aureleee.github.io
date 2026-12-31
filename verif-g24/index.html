@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vérification groupe 24</title>
 <meta name="robots" content="noindex">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1a17);--ink:light-dark(#14201c,#e8f0ec);--mut:light-dark(#5b6b65,#9fb1aa);--line:light-dark(#dfe6e3,#24342f);--top:#00463c;--lime:#e6f5c8;--ok:#1f8a5b;--mid:#c98a00;--no:#d8483a}
@@ -62,7 +63,7 @@ section{margin-top:40px}
 <section id="pb"><h2>Partie 2. Y a-t-il une négation ? (60 phrases)</h2>
 <p>Pour chaque phrase, dis si elle contient une négation qui porte sur ce qui est dit (not, no, never, n't, nothing, without, none…). Une négation implicite (« hardly », « fails to », « lack of ») compte comme <b>à peu près</b>.</p>
 <div id="lb"></div></section>
-<div id="end"><h2>Fini ?</h2><p>Envoie tes réponses dans le groupe WhatsApp. Le bouton ouvre WhatsApp avec le message déjà écrit, tu choisis le groupe et tu envoies. Sur ordinateur, utilise plutôt le bouton copier puis colle dans le groupe.</p><button id="wa">Envoyer sur WhatsApp</button> <button id="cp">Copier mes réponses</button> <span id="save"></span></div>
+<div id="end"><h2>Fini ?</h2><p>Clique sur le bouton, ça télécharge un PDF avec toutes tes réponses. Envoie ce PDF à Aurèle.</p><button id="pdf">Télécharger mes réponses (PDF)</button> <span id="save"></span></div>
 </main>
 <script>
 {
@@ -82,8 +83,19 @@ paint();
 document.addEventListener('click',e=>{const b=e.target.closest('.bt button');if(!b)return;if(!nm.value.trim()){nm.focus();sv.textContent='Écris ton prénom en haut d\'abord.';st.textContent='Prénom ?';return}ans[b.parentNode.dataset.k]=b.dataset.v;local();paint();sv.textContent=''});
 nm.addEventListener('change',()=>{try{localStorage.setItem('g24name',nm.value.trim())}catch(e){}});
 const txt=()=>'Vérif groupe 24, '+(nm.value.trim()||'?')+' ('+Object.keys(ans).length+'/90)\n'+Object.keys(ans).sort((a,b)=>a[0]===b[0]?parseInt(a.slice(1))-parseInt(b.slice(1)):a<b?-1:1).map(k=>k+C[ans[k]]).join(' ');
-document.getElementById('wa').addEventListener('click',()=>{location.href='https://wa.me/?text='+encodeURIComponent(txt())});
-document.getElementById('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(txt());sv.textContent='Copié, colle-le dans le groupe.'}catch(e){sv.textContent='Copie refusée par le navigateur.'}});
+document.getElementById('pdf').addEventListener('click',()=>{
+if(!window.jspdf){sv.textContent='Le PDF se charge encore, réessaie dans 2 secondes.';return}
+const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});const W=180;let y=18;
+const fix=t=>t.replace(/[^\x00-\xff]/g,c=>({'’':"'",'–':'-','—':'-','…':'...','œ':'oe'}[c]||'?'));
+const line=(t,sz,bold,gap)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(sz);const L=doc.splitTextToSize(fix(t),W);for(const l of L){if(y>282){doc.addPage();y=18}doc.text(l,15,y);y+=sz*0.42}y+=gap||0};
+const nom=nm.value.trim()||'?',n=Object.keys(ans).length;
+line('Vérification groupe 24, réponses de '+nom,15,true,2);
+line(new Date().toLocaleString('fr-FR')+'  ·  '+n+' réponses sur 90',10,false,5);
+const blk=(title,arr)=>{line(title,12,true,3);arr.forEach((e,i)=>{line((i+1)+'. '+e.s,9,false,1);line('Réponse : '+(ans[e.k]?LBL[ans[e.k]]:'pas de réponse'),9,true,3)})};
+blk('Partie 1. Le label officiel est-il juste ?',D.A);
+blk('Partie 2. Y a-t-il une négation ?',D.B);
+line('Code (pour le calcul) : '+txt(),7,false,0);
+doc.save('verif_g24_'+nom.replace(/[^A-Za-z0-9]+/g,'_')+'.pdf');sv.textContent='PDF téléchargé.'});
 }
 </script>
 </body></html>
