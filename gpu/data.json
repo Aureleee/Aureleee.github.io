@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:39Z",
+ "updated": "2027-01-01T15:01Z",
  "series_meta": {
   "ldlc": {
    "label": "LDLC (plus bas affiché)",
@@ -156,6 +156,10 @@
      [
       "2026-12-31",
       939.99
+     ],
+     [
+      "2027-01-01",
+      939.99
      ]
     ],
     "amazon": [
@@ -249,6 +253,10 @@
      ],
      [
       "2026-12-31",
+      1023.11
+     ],
+     [
+      "2027-01-01",
       1023.11
      ]
     ],
@@ -354,6 +362,10 @@
      [
       "2026-12-31",
       1119.95
+     ],
+     [
+      "2027-01-01",
+      1119.95
      ]
     ],
     "used_lbc": [
@@ -448,10 +460,14 @@
      [
       "2026-12-31",
       870.0
+     ],
+     [
+      "2027-01-01",
+      870.0
      ]
     ]
    },
-   "offers_date": "2026-12-31",
+   "offers_date": "2027-01-01",
    "offers": [
     {
      "site": "Joybuy",
@@ -650,6 +666,10 @@
      [
       "2026-12-31",
       1530.0
+     ],
+     [
+      "2027-01-01",
+      1530.0
      ]
     ],
     "amazon": [
@@ -744,6 +764,10 @@
      [
       "2026-12-31",
       1608.49
+     ],
+     [
+      "2027-01-01",
+      1530.0
      ]
     ],
     "median_fr": [
@@ -848,6 +872,10 @@
      [
       "2026-12-31",
       1679.95
+     ],
+     [
+      "2027-01-01",
+      1679.95
      ]
     ],
     "used_lbc": [
@@ -942,21 +970,25 @@
      [
       "2026-12-31",
       1200.0
+     ],
+     [
+      "2027-01-01",
+      1200.0
      ]
     ]
    },
-   "offers_date": "2026-12-31",
+   "offers_date": "2027-01-01",
    "offers": [
     {
-     "site": "Alternate",
-     "model": "PNY GeForce RTX 5070 Ti OC",
+     "site": "Amazon",
+     "model": "PNY RTX 5070Ti 16GB Overclocked Triple Fan V1",
      "price": 1530.0,
      "ship": 0.0
     },
     {
-     "site": "GrosBill",
-     "model": "PNY RTX 5070Ti 16GB Overclocked Triple Fan V1",
-     "price": 1544.99,
+     "site": "Alternate",
+     "model": "PNY GeForce RTX 5070 Ti OC",
+     "price": 1530.0,
      "ship": 0.0
     },
     {
@@ -972,9 +1004,9 @@
      "ship": 0.0
     },
     {
-     "site": "Amazon",
-     "model": "Gigabyte GeForce RTX 5070 Ti GAMING OC 16G",
-     "price": 1608.49,
+     "site": "GrosBill",
+     "model": "Gigabyte GeForce RTX 5070 Ti WINDFORCE OC SFF 16G",
+     "price": 1649.99,
      "ship": 0.0
     },
     {
@@ -995,15 +1027,15 @@
      "ship": 0.0
     },
     {
-     "site": "Auchan",
-     "model": "Gigabyte GeForce RTX 5070 Ti AERO OC 16G",
-     "price": 1767.5,
-     "ship": 0.0
-    },
-    {
      "site": "Topbiz",
      "model": "PNY RTX 5070 Ti ARGB EPIC-X RGB 16 Go",
      "price": 1985.89,
+     "ship": 0.0
+    },
+    {
+     "site": "Darty",
+     "model": "Gainward GeForce RTX 5070 Ti Phoenix-S",
+     "price": 1999.99,
      "ship": 0.0
     },
     {
@@ -1166,6 +1198,10 @@
      [
       "2026-12-31",
       1884.29
+     ],
+     [
+      "2027-01-01",
+      1884.29
      ]
     ],
     "amazon": [
@@ -1259,6 +1295,10 @@
      ],
      [
       "2026-12-31",
+      2100.0
+     ],
+     [
+      "2027-01-01",
       2100.0
      ]
     ],
@@ -1380,6 +1420,10 @@
      [
       "2026-12-31",
       2229.95
+     ],
+     [
+      "2027-01-01",
+      2229.95
      ]
     ],
     "used_lbc": [
@@ -1478,10 +1522,14 @@
      [
       "2026-12-31",
       1899.0
+     ],
+     [
+      "2027-01-01",
+      1890.0
      ]
     ]
    },
-   "offers_date": "2026-12-31",
+   "offers_date": "2027-01-01",
    "offers": [
     {
      "site": "PC Componentes",
